@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabTrack — Controle de equipamentos de laboratório</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>LabTrack</h1>
+      <p>Controle de câmeras, roteadores e ONTs em teste e restauração</p>
+    </div>
+    <button id="exportar" type="button">Exportar CSV</button>
+  </header>
+
+  <main>
+    <section class="resumo" aria-label="Resumo dos equipamentos">
+      <article><strong id="total">0</strong><span>equipamentos</span></article>
+      <article><strong id="aguardando">0</strong><span>aguardando teste</span></article>
+      <article><strong id="restaurando">0</strong><span>em restauração</span></article>
+      <article><strong id="aprovados">0</strong><span>aprovados</span></article>
+    </section>
+
+    <section class="painel">
+      <h2>Novo equipamento</h2>
+      <form id="formulario">
+        <label>Tipo
+          <select id="tipo" required>
+            <option value="Câmera">Câmera</option>
+            <option value="Roteador">Roteador</option>
+            <option value="ONT">ONT</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </label>
+        <label>Modelo
+          <input id="modelo" required placeholder="Ex.: Roteador dual band" />
+        </label>
+        <label>Número de série
+          <input id="serie" required placeholder="Ex.: SN-00123" />
+        </label>
+        <label>Status
+          <select id="status" required>
+            <option value="Aguardando teste">Aguardando teste</option>
+            <option value="Em restauração">Em restauração</option>
+            <option value="Aprovado">Aprovado</option>
+            <option value="Reprovado">Reprovado</option>
+          </select>
+        </label>
+        <label class="largo">Observação
+          <input id="observacao" placeholder="Ex.: reset feito, aguardando teste de Wi-Fi" />
+        </label>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="painel">
+      <div class="filtros">
+        <h2>Equipamentos</h2>
+        <input id="busca" type="search" placeholder="Buscar por modelo ou série..." />
+        <select id="filtro-status" aria-label="Filtrar por status">
+          <option value="">Todos os status</option>
+          <option value="Aguardando teste">Aguardando teste</option>
+          <option value="Em restauração">Em restauração</option>
+          <option value="Aprovado">Aprovado</option>
+          <option value="Reprovado">Reprovado</option>
+        </select>
+      </div>
+      <div id="lista" class="lista"></div>
+      <p id="vazio" class="vazio" hidden>Nenhum equipamento encontrado com esses filtros.</p>
+    </section>
+  </main>
+
+  <footer>Projeto de estudo de Andrey Silva Lima — HTML, CSS e JavaScript puro, sem bibliotecas.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
